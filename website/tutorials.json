@@ -1,8 +1,16 @@
 {
   "playlistId": "PLHs9m0QEyULCSQ7kIonyUQ5AXl5NwNGHQ",
   "playlistUrl": "https://www.youtube.com/playlist?list=PLHs9m0QEyULCSQ7kIonyUQ5AXl5NwNGHQ",
-  "updatedAt": "2026-12-06T23:58:22.715Z",
+  "updatedAt": "2026-12-07T18:40:49.387Z",
   "items": [
+    {
+      "videoId": "4wct8MPcdbs",
+      "title": "EVD doğrudan Dokunma kipiyle videolarınızı kolayca Düzenleyin",
+      "published": "2026-12-07T05:46:59+00:00",
+      "description": "EVD iOS anlatım serisinin ikinci halkasında bu sefer videoları doğrudan dokunma modunda düzenliyoruz. Bir ekran hayal edin kocaman ve boş bir yüzey. parmağınızı sağa sola çekerek video üzerinde hızlıca dolaşmak, 3 parmağı sağa sola çekerek en başa ve sona gitmek, tüm videoyu veya yalnızca seçtiğiniz alanı dinleyebilmek, basitçe silme, kopyalama, kesme gibi işlemleri yapabilmek. Üstelik bu kontrol neredeydi, kaç fiske yapacağım bilmecelerine takılmadan. Sezgisel, hızlı ve klavye kullanım rahatlığında. Bence doğrudan dokunma moduna alışırsanız, çok seveceksiniz. videodaki temel düzenleme işleriniz bitince dolgu temizliği ve sessiz alanların tespiti ve silinmesini de arzularsanız, bu videoya bir göz atın.",
+      "thumbnail": "https://i.ytimg.com/vi/4wct8MPcdbs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=4wct8MPcdbs"
+    },
     {
       "videoId": "xyJTe2Xv_Tg",
       "title": "EVD İle Ekrandan Braille Kullanarak Video Düzenleme",
@@ -34,14 +42,6 @@
       "description": "Selamlar Bu videomuzda EVD’nin pek bilinmeyen ama meraklıları için çok kullanışlı olabilecek bir özelliğini ele alıyoruz: Harici sesle videoyu eş zamanlama. Ne gerek var diyenlere kısa bir bilgi. Elinizde temiz stüdyo ortamında profesyonel bir ses kaydınız var. ama bunu mevcut görüntünüzle eşlemek istiyorsunuz. Ya da mevcut bir dış çekim var buna dublaj yapmak istediniz. Veya popüler biçimde play back yapmak istiyorsunuz. İşte Harici ses senkronlama bunları tam ve erişilebilir biçimde yapmanızı ince ayarlarla video ve harici sesi tam olarak senkronlamanızı sağlıyor. Nasılı videomuzda.\nNot: çekim sırasındaki sağ solla oynatımdaki sağ sol karışmış olabilir idare edin 😊",
       "thumbnail": "https://i.ytimg.com/vi/Og5uODVEvts/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Og5uODVEvts"
-    },
-    {
-      "videoId": "7Se1Ujx9u6c",
-      "title": "EVD İle Temel Dolaşım ve düzenleme işlemleri",
-      "published": "2026-04-20T11:58:48+00:00",
-      "description": "Merhabalar. Bu videoda EVD’yi en temelden inceliyoruz. Video dosyası nasıl açılır? İçinde kolay ve pratik biçimde nasıl gezinilir? Temel seçme, yer işareti koyma, silme ve düzenleme komutlarını ele alıyoruz. Bununla da yetinmiyor. Ses düzeyi ayarlarını değiştirme, gürültü temizleme, boşlukları silme, seçili bir bölümü hızlandırma gibi noktalara da bakış atıyoruz. EVD’yi ilk kez kullanacaksanız bu video sizin için iyi bir başlangıç olacak.",
-      "thumbnail": "https://i.ytimg.com/vi/7Se1Ujx9u6c/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=7Se1Ujx9u6c"
     }
   ]
 }
