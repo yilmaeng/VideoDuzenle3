@@ -11,27 +11,27 @@ env:
 permissions:
   contents: write
 
+concurrency:
+  group: evd-website-production
+  cancel-in-progress: false
+
 jobs:
   update-tutorials:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
+          sparse-checkout: website/tutorials.json
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-
-      - name: Debug repository files
-        shell: bash
-        run: |
-          pwd
-          ls -la
-          find . -maxdepth 3 -type f | sort
 
       - name: Generate tutorials JSON
         shell: bash
@@ -152,19 +152,24 @@ jobs:
           }
 
           const payload = parseFeed(xmlText);
-          fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2), 'utf8');
-          console.log(`Tutorial feed JSON written to ${OUTPUT_PATH}`);
+          if (!payload.items.length) {
+            throw new Error('Empty tutorial feed; refusing to overwrite the existing list.');
+          }
+          const previous = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8'));
+          const { isDeepStrictEqual } = await import('node:util');
+          if (isDeepStrictEqual(previous, { ...payload, updatedAt: previous.updatedAt })) {
+            console.log('Tutorials unchanged; redeploying the existing manifest.');
+          } else {
+            fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2), 'utf8');
+          }
           EOF
 
           node update-tutorials-json.mjs
 
       - name: Commit updated tutorials JSON
-        id: commit_tutorials
         shell: bash
         run: |
           if git diff --quiet -- website/tutorials.json; then
-            echo "No tutorial changes detected."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -173,17 +178,26 @@ jobs:
           git add website/tutorials.json
           git commit -m "chore: refresh tutorials feed"
           git push
-          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Deploy updated website files
-        if: steps.commit_tutorials.outputs.changed == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          local-dir: ./website/
-          port: 21
-          protocol: ftp
-          log-level: standard
+      - name: Configure restricted SSH deployment
+        shell: bash
+        env:
+          EVD_WEB_SSH_PRIVATE_KEY: ${{ secrets.EVD_WEB_SSH_PRIVATE_KEY }}
+          EVD_WEB_SSH_KNOWN_HOSTS: ${{ secrets.EVD_WEB_SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$EVD_WEB_SSH_PRIVATE_KEY" > "$HOME/.ssh/evd_web_deploy"
+          chmod 600 "$HOME/.ssh/evd_web_deploy"
+          printf '%s\n' "$EVD_WEB_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy tutorials.json only
+        shell: bash
+        env:
+          EVD_WEB_SSH_HOST: ${{ secrets.EVD_WEB_SSH_HOST }}
+          EVD_WEB_SSH_PORT: ${{ secrets.EVD_WEB_SSH_PORT }}
+          EVD_WEB_SSH_USER: ${{ secrets.EVD_WEB_SSH_USER }}
+        run: |
+          rsync -az --checksum --itemize-changes \
+            -e "ssh -i $HOME/.ssh/evd_web_deploy -p $EVD_WEB_SSH_PORT -o IdentitiesOnly=yes" \
+            website/tutorials.json "$EVD_WEB_SSH_USER@$EVD_WEB_SSH_HOST:./"
